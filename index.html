@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPEN THIS</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            overflow-x: hidden;
+            transition: background-color 0.8s ease;
+        }
+
+        /* Background emojis effect */
+        .emoji-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: none;
+            z-index: 0;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 5s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(20deg); }
+        }
+
+        /* Initial Button Style */
+        #main-btn {
+            padding: 20px 40px;
+            font-size: 24px;
+            cursor: pointer;
+            border: none;
+            border-radius: 15px;
+            background-color: #ffcc00;
+            box-shadow: 0 10px 0 #ccaa00;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        #main-btn:active {
+            box-shadow: 0 5px 0 #ccaa00;
+            transform: translateY(5px);
+        }
+
+        .dino-icon {
+            font-size: 50px;
+            display: block;
+        }
+
+        /* Hidden Content Box */
+        #content {
+            display: none;
+            text-align: center;
+            max-width: 600px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 5;
+            margin: 20px;
+        }
+
+        h2 { color: #008080; }
+        
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .video-container {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body id="body">
+
+    <!-- Button to Open -->
+    <button id="main-btn" onclick="revealSurprise()">
+        <span class="dino-icon">🦖</span>
+        OPEN THIS
+    </button>
+
+    <!-- Background Emojis -->
+    <div id="emoji-layer" class="emoji-bg"></div>
+
+    <!-- Birthday Content -->
+    <div id="content">
+        <h2>Happi happi bertdey 🥳🎉</h2>
+        <p>
+            happi birthday boss 🫶💗, tara suntukan na? joke lang hehehe, ang wish ko sa birthday mo ay sana maging successful tayo in the future para makabawi tayo sa parents natin at makagala tayo sa Taiwan 🥳 🥳 tapos dun na din tayo mag suntukan, joke HAHAHAHA at ma survive natin yung college and shimpri maging strong lang tayo lagi at pati na din yung family natin 🤗🤗, and always think positive lang tayo ha? kahit mahirap, kahit soafer nakakapagod at stress, laban lang tayo ha? kasi soon magiging isang Registered Nurse ka din at ako naman Hacker, joke HAHAHAHA ako naman IT professional o WebDeveloper, goodluck always and wag i pressure ang sarili ha kasi alam naman natin na ginagawa mo lahat ng best mo, alam din ni God yon kaya dapat kalma lang minsan ha, lagi mo lang tandaan na meron kang ako na laging nakasuporta sayo at malalapitan mo kapag gusto mo ng kasuntukan HAHAHAHAHA, joke lang pinapatawa lang kita baka kasi umiiyak kana diyan ihh masuntok mo pa'ko HAHAHAHA, again happi bertdey ulit boss, I wish you all the best and may you and your family be  blessed with all good things hehehe, angel na din ba ako? HAHAHAHAHA
+        </p>
+
+        <!-- Lagayan ng Video -->
+        <div class="video-container">
+            <!-- Palitan ang 'your-video.mp4' ng file name ng video mo -->
+            <video controls>
+                <source src="video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        function revealSurprise() {
+            // Change background to bluegreen
+            document.getElementById('body').style.backgroundColor = '#008b8b';
+            
+            // Hide button, show content
+            document.getElementById('main-btn').style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+            
+            // Show emoji background
+            const emojiLayer = document.getElementById('emoji-layer');
+            emojiLayer.style.display = 'block';
+
+            // Generate random floating emojis
+            const emojis = ['🥳', '🎉', '💗'];
+            for (let i = 0; i < 30; i++) {
+                const span = document.createElement('span');
+                span.className = 'emoji';
+                span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                span.style.left = Math.random() * 100 + 'vw';
+                span.style.top = Math.random() * 100 + 'vh';
+                span.style.animationDelay = Math.random() * 5 + 's';
+                emojiLayer.appendChild(span);
+            }
+        }
+    </script>
+</body>
+</html>
